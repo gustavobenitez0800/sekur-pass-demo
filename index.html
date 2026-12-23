@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEKUR PASS — Edición #01 | SEKUR Training Center</title>
+  <meta name="description" content="Desbloqueá tu Programa Digital SEKUR PRO + Pases Libres QR para entrenar en SEKUR Training Center y participá de forma 100% automática por un VW Nivus 0 KM, Honda XR 300L Tornado y Kit Athlete Pro." />
+  <link rel="icon" type="image/jpeg" href="assets/logo-sekur.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SEKUR PASS — Edición #01 | SEKUR Training Center" />
+  <meta property="og:description" content="Prototipo interactivo 100% automatizado en app: elegí tu SEKUR Pack, pagá sin salir de la página y recibí tus números verificados SHA-256 + Pase QR del gimnasio al instante." />
+  <meta property="og:image" content="https://gustavobenitez0800.github.io/sekur-pass-demo/assets/hero-sekur.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Prototype Banner -->
+  <div class="proto-ribbon" id="protoRibbon">
+    <div class="container proto-ribbon-inner">
+      <span class="proto-badge"><span class="pulse-dot"></span> PROTOTIPO INTERACTIVO</span>
+      <span class="proto-text">Flujo 100% automatizado en app (sin envío manual de comprobantes) — Probá comprar un pack o abrí la <strong>Vista Dueño</strong>.</span>
+      <button class="proto-admin-shortcut" data-open-admin>⚙️ Probar Vista Dueño</button>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <div class="brand-logo-wrap">
+          <img src="assets/logo-sekur.jpg" alt="SEKUR Training Center" class="brand-logo" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">SEKUR</span>
+          <span class="brand-sub">PASS &amp; REWARDS</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#premios">Premios</a>
+        <a href="#packs">Elegir Pack</a>
+        <a href="#sekur-hub">SEKUR PRO Hub</a>
+        <a href="#mis-numeros">Mis Números</a>
+        <a href="#auditoria">Auditoría</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-ghost btn-sm" id="navLookupBtn" data-scroll-to="#mis-numeros">
+          <span>🔍</span> <span class="hide-xs">Mis Números</span>
+        </button>
+        <button class="btn btn-outline-steel btn-sm" id="navAdminBtn" data-open-admin>
+          <span>⚙️</span> <span class="hide-sm">Vista Dueño</span>
+        </button>
+        <button class="btn btn-primary btn-sm" data-scroll-to="#packs">
+          Participar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-media">
+        <img src="assets/hero-sekur.jpg" alt="SEKUR Training Center Edición #01 — VW Nivus 0km y Honda Tornado 300" class="hero-img" />
+        <div class="hero-overlay"></div>
+        <div class="hero-grid-fx"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-eyebrow">
+          <span class="live-chip"><span class="pulse-dot green"></span> EDICIÓN #01 ACTIVA</span>
+          <span class="meta-chip">⚡ Pago Automático en App</span>
+          <span class="meta-chip">🔐 Verificación SHA-256 + Escribano</span>
+        </div>
+
+        <h1 class="hero-title">
+          ENTRENÁ CON <span class="text-orange">SEKUR PRO.</span><br />
+          LLEVATE UN <span class="text-metallic">0 KM.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Accedé al <strong>Programa Digital SEKUR PRO + Pases Libres QR</strong> para entrenar en SEKUR Training Center y recibí tus números oficiales <strong>en 2 segundos dentro de la app</strong> — sin mandar comprobantes, sin esperar aprobaciones manuales.
+        </p>
+
+        <!-- Countdown & Live Pool Progress -->
+        <div class="hero-telemetry">
+          <div class="telemetry-card">
+            <span class="telemetry-label">CIERRE EDICIÓN #01 • LOTERÍA NACIONAL NOCTURNA</span>
+            <div class="countdown" id="countdown">
+              <div class="cd-unit"><span class="cd-val" id="cdDays">12</span><span class="cd-lbl">DÍAS</span></div>
+              <span class="cd-sep">:</span>
+              <div class="cd-unit"><span class="cd-val" id="cdHours">08</span><span class="cd-lbl">HRS</span></div>
+              <span class="cd-sep">:</span>
+              <div class="cd-unit"><span class="cd-val" id="cdMins">44</span><span class="cd-lbl">MIN</span></div>
+              <span class="cd-sep">:</span>
+              <div class="cd-unit"><span class="cd-val" id="cdSecs">19</span><span class="cd-lbl">SEG</span></div>
+            </div>
+          </div>
+
+          <div class="telemetry-card telemetry-progress">
+            <div class="progress-head">
+              <span class="telemetry-label">CUPOS EMITIDOS EN TIEMPO REAL</span>
+              <span class="progress-pct" id="heroProgressPct">64.8%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="heroProgressBar" style="width: 64.8%"></div>
+            </div>
+            <div class="progress-foot">
+              <span id="heroTicketsSold">6.480</span> de <span>10.000</span> chances verificadas • <strong class="text-orange">Quedan <span id="heroTicketsLeft">3.520</span></strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-cta-row">
+          <button class="btn btn-primary btn-lg btn-glow" data-scroll-to="#packs">
+            Elegir mi SEKUR Pack <span class="arrow">→</span>
+          </button>
+          <button class="btn btn-glass btn-lg" id="heroQuickDemoBtn">
+            ⚡ Probar Checkout Automático
+          </button>
+        </div>
+
+        <div class="hero-trust-strip">
+          <div class="trust-item"><span>✓</span> Transferencia 3.0 &amp; QR Automático</div>
+          <div class="trust-item"><span>✓</span> Facturación ARCA al instante</div>
+          <div class="trust-item"><span>✓</span> Transferencia y envío 0 km a todo el país</div>
+          <div class="trust-item"><span>✓</span> Sin obligación de compra (DNU 274/2019)</div>
+        </div>
+      </div>
+
+      <!-- Subtle Live Activity Toast -->
+      <div class="live-ticker-toast" id="liveTickerToast" aria-live="polite">
+        <div class="ticker-icon">⚡</div>
+        <div class="ticker-body">
+          <div class="ticker-title" id="tickerTitle">Matías R. (Córdoba) adquirió Pack Atleta</div>
+          <div class="ticker-sub" id="tickerSub">10 chances verificadas en 1.6s • hace 14 seg</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIFFERENTIATOR STRIP (VS COMPETITION) -->
+    <section class="diff-strip">
+      <div class="container">
+        <div class="diff-grid">
+          <article class="diff-card">
+            <div class="diff-icon">⚡</div>
+            <h3>Pago 100% En App</h3>
+            <p>Acreditación bancaria automática por QR/Alias dinámico o tarjeta embebida. <strong>Cero capturas por WhatsApp</strong> ni esperas de 24 hs.</p>
+          </article>
+          <article class="diff-card">
+            <div class="diff-icon">🏋️</div>
+            <h3>Valor Real de Gimnasio</h3>
+            <p>Nada de PDFs genéricos de relleno: desbloqueás <strong>SEKUR PRO Hub</strong> (rutinas, macros) y <strong>Pases Libres QR</strong> para entrenar en SEKUR.</p>
+          </article>
+          <article class="diff-card">
+            <div class="diff-icon">🔐</div>
+            <h3>Auditoría SHA-256</h3>
+            <p>Cada ticket queda sellado criptográficamente en el Registro Público. Sorteo en vivo vinculado a <strong>Lotería de la Ciudad + Escribano</strong>.</p>
+          </article>
+          <article class="diff-card">
+            <div class="diff-icon">🤖</div>
+            <h3>Entrega Instantánea</h3>
+            <p>Al segundo de acreditarse, recibís tus números, tu factura ARCA, tu Pase QR del gimnasio y confirmación automática por WhatsApp Bot.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIZES SECTION -->
+    <section class="section" id="premios">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">TRIPLE PREMIO + PREMIOS INSTANTÁNEOS</span>
+          <h2 class="section-title">POTENCIA TOTAL EN UN SOLO <span class="text-orange">SEKUR PASS</span></h2>
+          <p class="section-sub">Con cada pack que desbloqueás, tus números participan automáticamente por los 3 premios mayores + los 5 Números Dorados instantáneos.</p>
+        </div>
+
+        <div class="prizes-bento">
+          <!-- Prize 1 -->
+          <article class="prize-card prize-main">
+            <div class="prize-badge-row">
+              <span class="prize-rank rank-1">1° PREMIO PRINCIPAL</span>
+              <span class="prize-value-tag">O $35.000.000 EN EFECTIVO</span>
+            </div>
+            <div class="prize-img-wrap">
+              <img src="assets/prize-car.jpg" alt="Volkswagen Nivus Highline 0 KM" class="prize-img" />
+            </div>
+            <div class="prize-info">
+              <h3>Volkswagen Nivus Highline 0 KM</h3>
+              <p>Motor 200 TSI automático, tablero Active Info Display, llantas diamantadas y paquete Black Style. <strong>Patentamiento, transferencia y envío en mosquito a cualquier punto de Argentina incluidos.</strong></p>
+              <div class="prize-specs">
+                <span>0 KM Patentado</span>
+                <span>Envío Nacional Gratis</span>
+                <span>Opción Efectivo</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Prize 2 -->
+          <article class="prize-card">
+            <div class="prize-badge-row">
+              <span class="prize-rank rank-2">2° PREMIO</span>
+              <span class="prize-value-tag">0 KM PATENTADA</span>
+            </div>
+            <div class="prize-img-wrap">
+              <img src="assets/prize-moto.jpg" alt="Honda XR 300L Tornado 0 KM Edición SEKUR" class="prize-img" />
+            </div>
+            <div class="prize-info">
+              <h3>Honda XR 300L Tornado 0 KM</h3>
+              <p>Nueva generación con inyección electrónica, freno ABS y estética <strong>Black &amp; Orange Edition</strong>. Lista para transferir y salir a rodar.</p>
+              <div class="prize-specs">
+                <span>300cc Inyección</span>
+                <span>Entrega Inmediata</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Prize 3 -->
+          <article class="prize-card">
+            <div class="prize-badge-row">
+              <span class="prize-rank rank-3">3° PREMIO</span>
+              <span class="prize-value-tag">KIT ATHLETE VIP</span>
+            </div>
+            <div class="prize-img-wrap">
+              <img src="assets/sekur-pro-kit.jpg" alt="Kit Athlete Pro + 1 Año VIP SEKUR Training Center" class="prize-img" />
+            </div>
+            <div class="prize-info">
+              <h3>iPhone 16 Pro + Watch Ultra + 1 Año VIP</h3>
+              <p>Combo tecnológico completo + <strong>12 meses libres en SEKUR Training Center</strong> + $1.500.000 ARS en suplementación deportiva o efectivo.</p>
+              <div class="prize-specs">
+                <span>Apple Pro Bundle</span>
+                <span>Pase Anual SEKUR</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Golden Numbers Instant Win Strip -->
+        <div class="golden-banner">
+          <div class="golden-left">
+            <div class="golden-icon">★</div>
+            <div>
+              <div class="golden-tag">PREMIO INSTANTÁNEO • SIN ESPERAR AL SORTEO</div>
+              <h3>5 Números Dorados Ocultos = $250.000 ARS + 3 Meses Gratis en SEKUR en el acto</h3>
+              <p>Si el sistema te asigna (o elegís) uno de los 5 números dorados, ganás instantáneamente al acreditarse el pago.</p>
+            </div>
+          </div>
+          <div class="golden-tickets">
+            <span class="gold-chip found" title="Ya encontrado">#07777 ✓</span>
+            <span class="gold-chip found" title="Ya encontrado">#19842 ✓</span>
+            <span class="gold-chip active">#44000</span>
+            <span class="gold-chip active">#68520</span>
+            <span class="gold-chip active">#99100</span>
+            <span class="gold-status">3 disponibles ahora</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKS & LUCKY NUMBER SELECTOR SECTION -->
+    <section class="section section-alt" id="packs">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">🔥 PROMO LANZAMIENTO • DOBLE CHANCE EN PRO Y ELITE</span>
+          <h2 class="section-title">ELEGÍ TU <span class="text-orange">SEKUR PACK</span></h2>
+          <p class="section-sub">Cuanto más alto tu pack, menos pagás por chance y más beneficios reales de SEKUR Training Center desbloqueás al instante.</p>
+        </div>
+
+        <!-- Mode Toggle: Auto vs Pick Numbers -->
+        <div class="mode-bar">
+          <div class="mode-switch" role="tablist" aria-label="Modalidad de asignación de números">
+            <button class="mode-btn active" id="modeRandomBtn" data-number-mode="random">
+              🎲 Asignación Aleatoria Instantánea <span class="mode-pill">1 clic</span>
+            </button>
+            <button class="mode-btn" id="modeManualBtn" data-number-mode="manual">
+              🎯 Elegir mis Números de la Suerte <span class="mode-pill">Reserva 15 min</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pack Cards Grid -->
+        <div class="packs-grid" id="packsGrid">
+          <!-- Pack 1: START -->
+          <article class="pack-card" data-pack-id="start">
+            <div class="pack-top">
+              <span class="pack-tier">PACK START</span>
+              <div class="pack-chances"><strong>2</strong> <span>CHANCES</span></div>
+            </div>
+            <div class="pack-price-block">
+              <div class="pack-price">$10.000 <small>ARS</small></div>
+              <div class="pack-unit">$5.000 por chance</div>
+            </div>
+            <ul class="pack-perks">
+              <li><span>✓</span> Guía Digital Inicio SEKUR (PDF)</li>
+              <li><span>✓</span> <strong>1 Pase Invitado QR</strong> para SEKUR Gym</li>
+              <li><span>✓</span> 2 números verificados SHA-256</li>
+              <li><span>✓</span> Entrega automática en 2 seg</li>
+            </ul>
+            <button class="btn btn-outline-orange btn-block" data-select-pack="start">
+              Elegir Pack Start
+            </button>
+          </article>
+
+          <!-- Pack 2: ATLETA (Featured) -->
+          <article class="pack-card featured" data-pack-id="atleta">
+            <div class="pack-ribbon">🔥 MÁS ELEGIDO</div>
+            <div class="pack-top">
+              <span class="pack-tier">PACK ATLETA</span>
+              <div class="pack-chances"><strong>10</strong> <span>CHANCES</span></div>
+            </div>
+            <div class="pack-price-block">
+              <div class="pack-price">$30.000 <small>ARS</small></div>
+              <div class="pack-unit">$3.000 por chance • <strong class="text-success">Ahorrás 40%</strong></div>
+            </div>
+            <ul class="pack-perks">
+              <li><span>✓</span> Plan Hipertrofia + Nutrición SEKUR PRO</li>
+              <li><span>✓</span> <strong>2 Pases Invitado QR</strong> (para vos o un amigo)</li>
+              <li><span>✓</span> 10 números verificados SHA-256</li>
+              <li><span>✓</span> Calculadora Macros + Acceso Hub</li>
+            </ul>
+            <button class="btn btn-primary btn-block btn-glow" data-select-pack="atleta">
+              Quiero el Pack Atleta →
+            </button>
+          </article>
+
+          <!-- Pack 3: PRO -->
+          <article class="pack-card" data-pack-id="pro">
+            <div class="pack-ribbon subtle">⚡ DOBLE CHANCE</div>
+            <div class="pack-top">
+              <span class="pack-tier">PACK PRO</span>
+              <div class="pack-chances"><strong>35</strong> <span>CHANCES</span></div>
+            </div>
+            <div class="pack-price-block">
+              <div class="pack-price">$75.000 <small>ARS</small></div>
+              <div class="pack-unit">$2.142 por chance • <strong class="text-success">Ahorrás 57%</strong></div>
+            </div>
+            <ul class="pack-perks">
+              <li><span>✓</span> Biblioteca Completa SEKUR PRO</li>
+              <li><span>✓</span> <strong>50% OFF en 1 Mes</strong> de Cuota SEKUR</li>
+              <li><span>✓</span> 35 números verificados SHA-256</li>
+              <li><span>✓</span> Participa en Números Dorados</li>
+            </ul>
+            <button class="btn btn-outline-orange btn-block" data-select-pack="pro">
+              Elegir Pack Pro
+            </button>
+          </article>
+
+          <!-- Pack 4: ELITE -->
+          <article class="pack-card elite" data-pack-id="elite">
+            <div class="pack-ribbon gold">👑 MÁXIMO PODER</div>
+            <div class="pack-top">
+              <span class="pack-tier">PACK ELITE</span>
+              <div class="pack-chances"><strong>100</strong> <span>CHANCES</span></div>
+            </div>
+            <div class="pack-price-block">
+              <div class="pack-price">$160.000 <small>ARS</small></div>
+              <div class="pack-unit">$1.600 por chance • <strong class="text-success">Ahorrás 68%</strong></div>
+            </div>
+            <ul class="pack-perks">
+              <li><span>✓</span> Acceso Vitalicio SEKUR Digital PRO</li>
+              <li><span>✓</span> <strong>1 Mes Pase Libre VIP QR</strong> en SEKUR</li>
+              <li><span>✓</span> 100 números verificados SHA-256</li>
+              <li><span>✓</span> Prioridad 5x en Números Dorados</li>
+            </ul>
+            <button class="btn btn-gold btn-block" data-select-pack="elite">
+              Desbloquear Pack Elite
+            </button>
+          </article>
+        </div>
+
+        <!-- Custom Quantity Builder -->
+        <div class="custom-builder">
+          <div class="custom-builder-left">
+            <span class="custom-tag">PERSONALIZADO</span>
+            <h3>¿Querés armar tu propia cantidad de chances?</h3>
+            <p>El descuento por volumen se calcula automáticamente mientras sumás chances.</p>
+          </div>
+          <div class="custom-builder-controls">
+            <div class="qty-quick-btns">
+              <button class="qty-pill" data-add-qty="1">+1</button>
+              <button class="qty-pill" data-add-qty="5">+5</button>
+              <button class="qty-pill" data-add-qty="15">+15</button>
+              <button class="qty-pill" data-add-qty="50">+50</button>
+            </div>
+            <div class="qty-stepper">
+              <button class="step-btn" id="customMinus" aria-label="Restar">−</button>
+              <input type="number" id="customQtyInput" value="5" min="1" max="500" aria-label="Cantidad de chances" />
+              <button class="step-btn" id="customPlus" aria-label="Sumar">+</button>
+            </div>
+            <div class="custom-summary">
+              <div class="custom-total" id="customTotalPrice">$18.500</div>
+              <div class="custom-unit" id="customUnitPrice">$3.700 / chance</div>
+            </div>
+            <button class="btn btn-primary" id="buyCustomBtn">Continuar →</button>
+          </div>
+        </div>
+
+        <!-- Manual Lucky Numbers Panel (Reveals when manual mode selected) -->
+        <div class="manual-picker-panel hidden" id="manualPickerPanel">
+          <div class="manual-header">
+            <div>
+              <h3>🎯 Elegí tus Números de la Suerte en Tiempo Real</h3>
+              <p>Hacé clic en los números disponibles (5 cifras). Al avanzar al pago, se reservan automáticamente para vos por 15 minutos.</p>
+            </div>
+            <div class="manual-controls">
+              <input type="text" id="luckySearchInput" class="input-compact" placeholder="Buscar terminación (ej: 77, 420)..." />
+              <button class="btn btn-ghost btn-sm" id="shuffleBoardBtn">🔄 Otra tanda</button>
+            </div>
+          </div>
+          <div class="lucky-legend">
+            <span><i class="dot avail"></i> Disponible</span>
+            <span><i class="dot selected"></i> Seleccionado por vos</span>
+            <span><i class="dot taken"></i> Ya asignado</span>
+            <span><i class="dot gold"></i> Zona Dorada</span>
+          </div>
+          <div class="lucky-grid" id="luckyGrid"></div>
+          <div class="manual-footer">
+            <div class="manual-selected-summary">
+              Seleccionados: <strong id="manualCount">0</strong> número(s) • Total: <strong class="text-orange" id="manualTotal">$0</strong>
+            </div>
+            <div class="manual-actions">
+              <button class="btn btn-ghost btn-sm" id="clearManualBtn">Limpiar</button>
+              <button class="btn btn-primary" id="checkoutManualBtn" disabled>Reservar y Pagar en App →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKUR PRO HUB (THE REAL DIGITAL PRODUCT + VELTRONIK-STYLE GYM QR PASS) -->
+    <section class="section" id="sekur-hub">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">DIFERENCIAL EXCLUSIVO • PRODUCTO REAL DE GIMNASIO</span>
+          <h2 class="section-title">ESTO DESBLOQUEÁS AL INSTANTE: <span class="text-orange">SEKUR PRO HUB</span></h2>
+          <p class="section-sub">A diferencia de otros sorteos que entregan PDFs vacíos, tu compra habilita al instante rutinas profesionales, calculadora de macros y tu <strong>Pase QR para ingresar directo a SEKUR Training Center</strong>.</p>
+        </div>
+
+        <div class="hub-grid">
+          <!-- Left: Digital Gym QR Pass (Veltronik integration vibe) -->
+          <div class="hub-card qr-pass-card">
+            <div class="qr-pass-header">
+              <div class="qr-pass-brand">
+                <img src="assets/logo-sekur.jpg" alt="SEKUR" />
+                <div>
+                  <span class="pass-kicker">ACCESO AUTOMÁTICO RECEPCIÓN</span>
+                  <h4>SEKUR GYM PASS QR</h4>
+                </div>
+              </div>
+              <span class="pass-status" id="hubPassStatus">VISTA PREVIA</span>
+            </div>
+
+            <div class="qr-pass-body">
+              <div class="qr-box" id="hubPassQrBox"></div>
+              <div class="qr-pass-details">
+                <div class="detail-row"><span>TITULAR</span><strong id="hubPassName">Socio Invitado (Demo)</strong></div>
+                <div class="detail-row"><span>DNI</span><strong id="hubPassDni">00.000.000</strong></div>
+                <div class="detail-row"><span>BENEFICIO</span><strong class="text-orange" id="hubPassBenefit">2 Pases Libres • Musculación &amp; Funcional</strong></div>
+                <div class="detail-row"><span>CÓDIGO</span><strong class="mono" id="hubPassCode">SKR-DEMO-2026</strong></div>
+              </div>
+            </div>
+            <p class="qr-pass-note">⚡ Compatible con escáner de mostrador / sistema del gimnasio (tipo Veltronik). Presentá este QR desde tu celular en recepción.</p>
+          </div>
+
+          <!-- Center: Interactive Workout Program -->
+          <div class="hub-card workout-card">
+            <div class="hub-card-head">
+              <div>
+                <span class="pass-kicker">PROGRAMA DIGITAL INCLUIDO</span>
+                <h4>Rutina SEKUR Hipertrofia 4D</h4>
+              </div>
+              <button class="btn btn-ghost btn-xs" id="downloadGuideBtn">⬇ Descargar Resumen</button>
+            </div>
+            <div class="workout-tabs" id="workoutTabs">
+              <button class="wt-tab active" data-day="push">Día 1 • Empuje</button>
+              <button class="wt-tab" data-day="pull">Día 2 • Tracción</button>
+              <button class="wt-tab" data-day="legs">Día 3 • Piernas</button>
+              <button class="wt-tab" data-day="upper">Día 4 • Upper/Core</button>
+            </div>
+            <div class="workout-list" id="workoutList"></div>
+          </div>
+
+          <!-- Right: Live Macro Calculator -->
+          <div class="hub-card macro-card">
+            <div class="hub-card-head">
+              <div>
+                <span class="pass-kicker">HERRAMIENTA INTERACTIVA</span>
+                <h4>Calculadora de Macros SEKUR</h4>
+              </div>
+            </div>
+            <div class="macro-form">
+              <div class="macro-row">
+                <label>Peso (kg)<input type="number" id="mWeight" value="78" min="40" max="180" /></label>
+                <label>Altura (cm)<input type="number" id="mHeight" value="176" min="140" max="220" /></label>
+              </div>
+              <div class="macro-row">
+                <label>Edad<input type="number" id="mAge" value="28" min="16" max="80" /></label>
+                <label>Objetivo
+                  <select id="mGoal">
+                    <option value="cut">Definición (-15%)</option>
+                    <option value="recomp" selected>Recomposición</option>
+                    <option value="bulk">Volumen (+12%)</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <div class="macro-results">
+              <div class="macro-kcal">
+                <span class="mk-lbl">CALORÍAS DIARIAS OBJETIVO</span>
+                <strong id="mKcal">2.540 kcal</strong>
+              </div>
+              <div class="macro-pills">
+                <div class="mp-item"><span class="mp-val" id="mProt">164g</span><span class="mp-lbl">Proteína</span></div>
+                <div class="mp-item"><span class="mp-val" id="mCarbs">315g</span><span class="mp-lbl">Carbos</span></div>
+                <div class="mp-item"><span class="mp-val" id="mFat">70g</span><span class="mp-lbl">Grasas</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MIS NUMEROS (INSTANT DNI LOOKUP) -->
+    <section class="section section-alt" id="mis-numeros">
+      <div class="container">
+        <div class="lookup-shell">
+          <div class="lookup-header">
+            <span class="section-tag">PORTAL DE AUTOGESTIÓN 24/7</span>
+            <h2 class="section-title">CONSULTÁ TUS <span class="text-orange">NÚMEROS AL INSTANTE</span></h2>
+            <p class="section-sub">Ingresá tu DNI o email para ver todas tus chances activas, descargar tu comprobante SHA-256 y abrir tu Pase QR del gimnasio.</p>
+          </div>
+
+          <form class="lookup-form" id="lookupForm">
+            <div class="lookup-input-wrap">
+              <span class="lookup-icon">🔍</span>
+              <input type="text" id="lookupInput" placeholder="Ingresá tu DNI (sin puntos) o Email..." required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">Consultar ahora</button>
+          </form>
+
+          <div class="lookup-examples">
+            <span>Probá con un DNI de ejemplo:</span>
+            <button type="button" class="example-chip" data-fill-dni="38451920">38451920 (Matías)</button>
+            <button type="button" class="example-chip" data-fill-dni="41902315">41902315 (Sofía)</button>
+            <button type="button" class="example-chip hidden" id="myLastDniChip"></button>
+          </div>
+
+          <div class="lookup-results hidden" id="lookupResults"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUBLIC AUDIT LEDGER -->
+    <section class="section" id="auditoria">
+      <div class="container">
+        <div class="section-header split">
+          <div>
+            <span class="section-tag">TRANSPARENCIA TOTAL • ANTI-EXCEL OPACO</span>
+            <h2 class="section-title">REGISTRO PÚBLICO <span class="text-orange">VERIFICABLE</span></h2>
+            <p class="section-sub">Cada orden aprobada automáticamente se publica en tiempo real con DNI enmascarado y firma criptográfica SHA-256.</p>
+          </div>
+          <div class="audit-meta-box">
+            <div class="am-row"><span>Método de Sorteo:</span> <strong>Lotería de la Ciudad (Nocturna)</strong></div>
+            <div class="am-row"><span>Fiscalización:</span> <strong>Escribano Público Nacional</strong></div>
+            <div class="am-row"><span>Integridad:</span> <strong class="text-success">● Ledger SHA-256 Sincronizado</strong></div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th>Estado / Hora</th>
+                <th>Participante</th>
+                <th>Provincia</th>
+                <th>Pack SEKUR</th>
+                <th>Números Asignados</th>
+                <th>Sello SHA-256</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ + LEGAL -->
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">DUDAS FRECUENTES &amp; MARCO LEGAL</span>
+          <h2 class="section-title">TODO CLARO DESDE EL <span class="text-orange">MINUTO CERO</span></h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>¿Tengo que mandar el comprobante por WhatsApp como en otras páginas?</summary>
+            <p><strong>No.</strong> Todo el proceso es 100% automático dentro de esta aplicación. Cuando pagás con QR/Transferencia 3.0 a tu alias único de orden o con tarjeta embebida, nuestro webhook bancario acredita el pago en segundos, emite tu factura ARCA, te asigna tus números aleatorios y te los envía automáticamente por WhatsApp y correo.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo sé que el sorteo es transparente y no está arreglado?</summary>
+            <p>A diferencia de sorteos que usan listados en Excel editables, cada compra queda sellada con un <strong>hash criptográfico SHA-256</strong> visible en el Registro Público en el instante de la compra. Además, el número ganador se determina por el extracto oficial de la <strong>Lotería de la Ciudad Nocturna</strong> con acta ante Escribano Público y transmisión en vivo.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Puedo participar si no vivo cerca de SEKUR Training Center?</summary>
+            <p>Sí, pueden participar mayores de 18 años residentes en cualquier provincia de la República Argentina. El acceso a <strong>SEKUR PRO Hub</strong> es 100% online y los vehículos se entregan transferidos y enviados sin cargo a cualquier punto del país (y los Pases Libres QR del gimnasio podés usarlos vos o regalárselos a un amigo).</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Existe una opción para participar sin obligación de compra?</summary>
+            <p>Sí. En cumplimiento del DNU 274/2019 y la normativa vigente de promociones comerciales en Argentina, cualquier persona mayor de 18 años puede solicitar una participación gratuita sin obligación de compra desde el botón legal al pie de esta página.</p>
+          </details>
+        </div>
+
+        <div class="legal-cta-strip">
+          <button class="btn btn-outline-steel" id="openAmoeBtn">📄 Solicitar Participación Sin Obligación de Compra</button>
+          <button class="btn btn-ghost" id="openTermsBtn">⚖️ Leer Bases y Condiciones</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo-sekur.jpg" alt="SEKUR Training Center" class="footer-logo" />
+        <div>
+          <strong>SEKUR TRAINING CENTER</strong>
+          <p>Promoción comercial "SEKUR PASS — Edición #01". Sin obligación de compra (DNU 274/2019). Válido en toda la República Argentina para mayores de 18 años.</p>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>⚡ Prototipo Interactivo de Demostración</span>
+        <button class="link-btn" data-open-admin>Abrir Panel Dueño (Admin) →</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- IN-APP AUTOMATED CHECKOUT MODAL (ZERO LEAVING THE PAGE!) -->
+  <!-- ========================================================= -->
+  <div class="modal-backdrop hidden" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-panel checkout-panel">
+      <button class="modal-close" id="closeCheckoutBtn" aria-label="Cerrar">✕</button>
+
+      <div class="checkout-head">
+        <div class="ch-brand">
+          <img src="assets/logo-sekur.jpg" alt="SEKUR" />
+          <div>
+            <span class="ch-kicker">CHECKOUT AUTOMATIZADO EN APP</span>
+            <h3 id="checkoutTitle">Pack Atleta — 10 Chances</h3>
+          </div>
+        </div>
+        <div class="ch-price-pill" id="checkoutTotalPill">$30.000</div>
+      </div>
+
+      <!-- 3-step stepper -->
+      <div class="stepper">
+        <div class="step active" data-step="1"><span>1</span> Tus Datos</div>
+        <div class="step-line"></div>
+        <div class="step" data-step="2"><span>2</span> Pago en App</div>
+        <div class="step-line"></div>
+        <div class="step" data-step="3"><span>3</span> Tickets al Instante</div>
+      </div>
+
+      <!-- STEP 1: Buyer Data -->
+      <div class="checkout-step" id="checkoutStep1">
+        <div class="step1-banner">
+          <span>🔒 Sin salir de la app — Tus números y Pase QR se generan al instante al acreditarse.</span>
+          <button type="button" class="btn-autofill" id="autofillDemoBtn">⚡ Autocompletar Demo</button>
+        </div>
+
+        <form id="buyerForm" class="form-grid">
+          <label class="field">
+            <span>Nombre y Apellido *</span>
+            <input type="text" id="bName" placeholder="Ej: Lucas Fernández" required />
+          </label>
+          <label class="field">
+            <span>DNI (sin puntos) *</span>
+            <input type="text" id="bDni" placeholder="Ej: 39482710" pattern="[0-9]{7,9}" required />
+          </label>
+          <label class="field">
+            <span>WhatsApp (para recibir tus números) *</span>
+            <input type="tel" id="bPhone" placeholder="Ej: 11 5482-9012" required />
+          </label>
+          <label class="field">
+            <span>Email *</span>
+            <input type="email" id="bEmail" placeholder="Ej: lucas@email.com" required />
+          </label>
+          <label class="field field-full">
+            <span>Provincia</span>
+            <select id="bProvince">
+              <option>Buenos Aires</option>
+              <option>CABA</option>
+              <option>Córdoba</option>
+              <option>Santa Fe</option>
+              <option>Misiones</option>
+              <option>Mendoza</option>
+              <option>Entre Ríos</option>
+              <option>Tucumán</option>
+              <option>Salta</option>
+              <option>Neuquén</option>
+              <option>Otra provincia</option>
+            </select>
+          </label>
+
+          <div class="order-mini-summary field-full">
+            <div>
+              <strong id="summaryPackLabel">Pack Atleta (10 Chances + SEKUR PRO)</strong>
+              <small id="summaryNumbersMode">Asignación aleatoria criptográfica al confirmar el pago</small>
+            </div>
+            <div class="oms-total" id="summaryTotal">$30.000 ARS</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block btn-glow field-full">
+            Continuar al Pago Automático →
+          </button>
+        </form>
+      </div>
+
+      <!-- STEP 2: In-App Payment -->
+      <div class="checkout-step hidden" id="checkoutStep2">
+        <div class="pay-tabs" role="tablist">
+          <button type="button" class="pay-tab active" data-pay-method="transfer">
+            <strong>⚡ Transferencia 3.0</strong>
+            <small>QR / Alias Único • 0% recargo</small>
+          </button>
+          <button type="button" class="pay-tab" data-pay-method="card">
+            <strong>💳 Tarjeta en App</strong>
+            <small>Débito / Crédito sin salir</small>
+          </button>
+          <button type="button" class="pay-tab" data-pay-method="mp">
+            <strong>📱 Mercado Pago / MODO</strong>
+            <small>Checkout embebido</small>
+          </button>
+        </div>
+
+        <!-- Method A: Automated Dynamic Transfer 3.0 -->
+        <div class="pay-panel" id="payPanelTransfer">
+          <div class="transfer-grid">
+            <div class="transfer-qr-col">
+              <div class="qr-frame" id="checkoutQrFrame"></div>
+              <span class="qr-caption">Escaneá con MP, MODO, Brubank o tu Banco</span>
+            </div>
+            <div class="transfer-info-col">
+              <div class="reserve-timer">
+                <span>⏱ Reserva garantizada:</span>
+                <strong class="mono" id="orderReserveTimer">14:59</strong>
+              </div>
+
+              <div class="copy-field">
+                <label>ALIAS ÚNICO DE TU ORDEN (AUTO-CONCILIADO)</label>
+                <div class="copy-row">
+                  <code id="dynamicAlias">sekur.ord.8492.ar</code>
+                  <button type="button" class="btn-copy" data-copy-target="dynamicAlias">Copiar</button>
+                </div>
+              </div>
+
+              <div class="copy-field">
+                <label>CVU DINÁMICO EXCLUSIVO</label>
+                <div class="copy-row">
+                  <code id="dynamicCvu">0000076500000084920011</code>
+                  <button type="button" class="btn-copy" data-copy-target="dynamicCvu">Copiar</button>
+                </div>
+              </div>
+
+              <div class="copy-field">
+                <label>MONTO EXACTO A TRANSFERIR</label>
+                <div class="copy-row">
+                  <code class="text-orange" id="dynamicAmount">$30.000,00</code>
+                  <button type="button" class="btn-copy" data-copy-target="dynamicAmount">Copiar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="webhook-listener-box">
+            <div class="spinner-ring"></div>
+            <div>
+              <strong>Escuchando red bancaria en tiempo real...</strong>
+              <p>Apenas transferís, el banco notifica a SEKUR por webhook automático. <strong>No necesitás subir ni mandar ningún comprobante.</strong></p>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-success btn-lg btn-block" id="simulateTransferBtn">
+            ⚡ Simular Acreditación Bancaria Instantánea (Probar Demo)
+          </button>
+        </div>
+
+        <!-- Method B: Embedded Card Checkout -->
+        <div class="pay-panel hidden" id="payPanelCard">
+          <div class="virtual-card">
+            <div class="vc-top">
+              <span class="vc-chip"></span>
+              <span class="vc-brand">VISA / MASTERCARD • SEKUR PAY</span>
+            </div>
+            <div class="vc-number mono" id="vcNumPreview">4509  ••••  ••••  4242</div>
+            <div class="vc-bottom">
+              <div><small>TITULAR</small><strong id="vcNamePreview">LUCAS FERNANDEZ</strong></div>
+              <div><small>VTO</small><strong id="vcExpPreview">09/29</strong></div>
+            </div>
+          </div>
+
+          <div class="form-grid compact-grid">
+            <label class="field field-full">
+              <span>Número de Tarjeta</span>
+              <input type="text" id="cardNumber" value="4509 8821 3340 4242" maxlength="19" />
+            </label>
+            <label class="field">
+              <span>Vencimiento</span>
+              <input type="text" id="cardExp" value="09/29" maxlength="5" />
+            </label>
+            <label class="field">
+              <span>CVV</span>
+              <input type="text" id="cardCvv" value="742" maxlength="4" />
+            </label>
+            <label class="field field-full">
+              <span>Cuotas (sin salir de la app)</span>
+              <select id="cardInstallments">
+                <option value="1">1 cuota sin interés</option>
+                <option value="3">3 cuotas fijas (Tarjeta Crédito)</option>
+              </select>
+            </label>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-lg btn-block btn-glow" id="simulateCardBtn">
+            🔒 Pagar Ahora Dentro de la App (<span id="cardPayAmt">$30.000</span>)
+          </button>
+        </div>
+
+        <!-- Method C: Embedded Mercado Pago / MODO -->
+        <div class="pay-panel hidden" id="payPanelMp">
+          <div class="mp-embed-box">
+            <div class="mp-badges">
+              <span class="mp-pill">Mercado Pago Bricks</span>
+              <span class="mp-pill">MODO Directo</span>
+            </div>
+            <p>Checkout embebido nativo sin redirecciones externas. Pagá con dinero en cuenta o tarjeta guardada con confirmación en el acto.</p>
+            <div class="mp-amount-hero" id="mpPayAmt">$30.000 ARS</div>
+            <button type="button" class="btn btn-primary btn-lg btn-block btn-glow" id="simulateMpBtn">
+              ⚡ Confirmar Pago Instantáneo con Saldo (Demo)
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-back-step" id="backToStep1Btn">← Volver a editar mis datos</button>
+      </div>
+
+      <!-- STEP 3: Automated Execution Pipeline & Instant Reveal -->
+      <div class="checkout-step hidden" id="checkoutStep3">
+        <!-- Processing Pipeline -->
+        <div class="auto-pipeline" id="autoPipeline">
+          <div class="pipeline-header">
+            <div class="spinner-ring large"></div>
+            <h4>Ejecutando Automatización SEKUR...</h4>
+            <p>Cero intervención humana — Validando webhook y emitiendo tickets atómicos</p>
+          </div>
+          <ul class="pipeline-steps">
+            <li id="pipe1"><span class="p-dot"></span> Validando webhook bancario / pasarela...</li>
+            <li id="pipe2"><span class="p-dot"></span> Emitiendo Factura Electrónica automática (ARCA)...</li>
+            <li id="pipe3"><span class="p-dot"></span> Generando números atómicos y firma SHA-256...</li>
+            <li id="pipe4"><span class="p-dot"></span> Enviando WhatsApp Bot + activando Pase QR SEKUR...</li>
+          </ul>
+        </div>
+
+        <!-- Final Success Reveal -->
+        <div class="success-reveal hidden" id="successReveal">
+          <div class="success-top">
+            <div class="success-check">✓</div>
+            <h3>¡PAGO ACREDITADO AUTOMÁTICAMENTE!</h3>
+            <p id="successSubtext">Tus números ya figuran en el Registro Público y tu acceso SEKUR PRO está activo.</p>
+          </div>
+
+          <div class="golden-win-alert hidden" id="goldenWinAlert">
+            🏆 <strong>¡INCREÍBLE! SACASTE UN NÚMERO DORADO INSTANTÁNEO</strong> — Ganaste $250.000 ARS + 3 Meses Gratis en SEKUR en el acto.
+          </div>
+
+          <div class="revealed-tickets-box">
+            <div class="rt-head">
+              <span>TUS NÚMEROS OFICIALES VERIFICADOS</span>
+              <button type="button" class="btn-copy" id="copyTicketsBtn">Copiar números</button>
+            </div>
+            <div class="revealed-tickets-grid" id="revealedTicketsGrid"></div>
+          </div>
+
+          <div class="hash-proof-box">
+            <div class="hp-row"><span>ID Transacción</span><strong class="mono" id="proofTxId">TX-904821</strong></div>
+            <div class="hp-row"><span>Factura ARCA</span><strong class="mono" id="proofCae">B-0004-00018421 (CAE OK)</strong></div>
+            <div class="hp-row"><span>Hash SHA-256</span><strong class="mono hash-val" id="proofHash">8f3a...91c2</strong></div>
+          </div>
+
+          <!-- Automated WhatsApp Bot Preview -->
+          <div class="wa-preview-card">
+            <div class="wa-head">
+              <span class="wa-dot"></span>
+              <strong>Mensaje enviado automáticamente por WhatsApp Bot</strong>
+              <span class="wa-time">Ahora ✓✓</span>
+            </div>
+            <div class="wa-bubble" id="waPreviewText"></div>
+          </div>
+
+          <div class="success-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="goToUnlockedHubBtn">
+              🏋️ Abrir mi Pase QR + SEKUR PRO Hub
+            </button>
+            <button type="button" class="btn btn-outline-steel" id="goToAuditBtn">
+              🔍 Ver en Registro Público
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- OWNER / ADMIN AUTOMATED DASHBOARD MODAL (CLIENT PITCH!)   -->
+  <!-- ========================================================= -->
+  <div class="modal-backdrop hidden" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-panel admin-panel">
+      <button class="modal-close" id="closeAdminBtn" aria-label="Cerrar">✕</button>
+
+      <div class="admin-header">
+        <div class="ch-brand">
+          <img src="assets/logo-sekur.jpg" alt="SEKUR" />
+          <div>
+            <span class="ch-kicker">BACKOFFICE AUTOMATIZADO • VISTA PARA EL DUEÑO DEL GIMNASIO</span>
+            <h3 id="adminTitle">Panel de Control SEKUR — Operación 100% Zero-Touch</h3>
+          </div>
+        </div>
+        <div class="admin-head-actions">
+          <button class="btn btn-outline-orange btn-sm" id="exportVeltronikBtn">⬇ Exportar Leads / QR para Veltronik (CSV)</button>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="admin-kpis">
+        <div class="kpi-card">
+          <span class="kpi-lbl">RECAUDACIÓN BRUTA EN VIVO</span>
+          <strong class="kpi-val text-orange" id="kpiRevenue">$21.480.000</strong>
+          <span class="kpi-sub">0% comisión en Transferencia 3.0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-lbl">AUTOMATIZACIÓN DE PAGOS</span>
+          <strong class="kpi-val text-success" id="kpiAutoRate">100%</strong>
+          <span class="kpi-sub"><span id="kpiOrdersCount">912</span> órdenes • 0 aprobaciones manuales</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-lbl">CUPOS EMITIDOS</span>
+          <strong class="kpi-val" id="kpiTickets">6.480 / 10.000</strong>
+          <span class="kpi-sub" id="kpiPctSub">64.8% completado</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-lbl">LEADS GYM (PASES QR)</span>
+          <strong class="kpi-val" id="kpiGymLeads">912</strong>
+          <span class="kpi-sub">Potenciales socios listos para recepción</span>
+        </div>
+      </div>
+
+      <div class="admin-columns">
+        <!-- Left: Live Webhook & Automation Feed -->
+        <div class="admin-box">
+          <div class="ab-head">
+            <h4>⚡ Log de Automatización en Vivo (Webhooks + ARCA + WhatsApp)</h4>
+            <span class="live-chip small"><span class="pulse-dot green"></span> ONLINE</span>
+          </div>
+          <div class="webhook-log" id="adminWebhookLog"></div>
+        </div>
+
+        <!-- Right: Interactive Certified Live Draw Simulator -->
+        <div class="admin-box draw-box">
+          <div class="ab-head">
+            <h4>🎰 Simulador de Tómbola Certificada (SHA-256)</h4>
+            <span class="meta-chip small">Escribano + Pool Real</span>
+          </div>
+          <p class="draw-desc">Probá un sorteo en vivo usando el <strong>pool real actual</strong> (incluye los números que acabás de comprar en la demo).</p>
+
+          <label class="field">
+            <span>Premio a sortear</span>
+            <select id="drawPrizeSelect">
+              <option>1° Premio — VW Nivus Highline 0 KM</option>
+              <option>2° Premio — Honda XR 300L Tornado 0 KM</option>
+              <option>3° Premio — Kit Athlete Pro + 1 Año VIP SEKUR</option>
+            </select>
+          </label>
+
+          <div class="drum-display" id="drumDisplay">
+            <span class="drum-digit">0</span>
+            <span class="drum-digit">0</span>
+            <span class="drum-digit">0</span>
+            <span class="drum-digit">0</span>
+            <span class="drum-digit">0</span>
+          </div>
+
+          <button class="btn btn-primary btn-block btn-glow" id="runLiveDrawBtn">
+            ▶ Ejecutar Sorteo Certificado (Simulación)
+          </button>
+
+          <div class="draw-winner-card hidden" id="drawWinnerCard">
+            <div class="dwc-badge">🏆 GANADOR VERIFICADO</div>
+            <strong id="dwName">—</strong>
+            <div class="dwc-meta" id="dwMeta">—</div>
+            <div class="dwc-hash mono" id="dwHash">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AMOE / LEGAL MODAL -->
+  <div class="modal-backdrop hidden" id="legalModal" role="dialog" aria-modal="true">
+    <div class="modal-panel legal-panel">
+      <button class="modal-close" id="closeLegalBtn" aria-label="Cerrar">✕</button>
+      <div id="legalModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
